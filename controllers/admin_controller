@@ -1,0 +1,31 @@
+const admin = require("firebase-admin");
+
+// 👥 GET USERS
+exports.getUsers = async (req, res) => {
+  const snap = await admin.firestore().collection("users").get();
+
+  const users = [];
+  snap.forEach(doc => users.push({ id: doc.id, ...doc.data() }));
+
+  res.json(users);
+};
+
+// 📦 GET ALL ORDERS
+exports.getAllOrders = async (req, res) => {
+  const snap = await admin.firestore().collection("orders").get();
+
+  const orders = [];
+  snap.forEach(doc => orders.push({ id: doc.id, ...doc.data() }));
+
+  res.json(orders);
+};
+
+// ⚖️ GET DISPUTES
+exports.getDisputes = async (req, res) => {
+  const snap = await admin.firestore().collection("disputes").get();
+
+  const disputes = [];
+  snap.forEach(doc => disputes.push({ id: doc.id, ...doc.data() }));
+
+  res.json(disputes);
+};
